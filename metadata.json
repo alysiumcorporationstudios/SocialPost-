@@ -1,0 +1,6 @@
+{
+  "name": "SocialPost",
+  "description": "Get Seen. Get Discovered. Social discovery platform for creators, influencers, and businesses.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

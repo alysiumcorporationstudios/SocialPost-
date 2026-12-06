@@ -1,0 +1,13 @@
+<resources>
+    <string name="app_name">SocialPost</string>
+    <string name="tagline">Get Seen. Get Discovered.</string>
+    <string name="studio_name">Alysium Corp Studios</string>
+    <string name="nav_home">Home</string>
+    <string name="nav_discover">Discover</string>
+    <string name="nav_create">Create</string>
+    <string name="nav_notifications">Alerts</string>
+    <string name="nav_profile">Profile</string>
+    <string name="error_generic">Something went wrong. Please try again.</string>
+    <string name="error_network">Network unavailable. Check your connection and retry.</string>
+    <string name="error_supabase_unconfigured">Supabase is not configured yet. Add SUPABASE_URL and SUPABASE_PUBLISHABLE_KEY in Secrets.</string>
+</resources>

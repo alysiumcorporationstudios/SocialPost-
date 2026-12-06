@@ -1,0 +1,723 @@
+# BUILD INSTRUCTION: SOCIALPOST — COMPLETE ANDROID SOCIAL DISCOVERY PLATFORM
+
+Act as a senior Android engineer, Kotlin architect, Supabase backend engineer, database designer, UI/UX designer, and application security engineer.
+
+Your task is to design and build a complete, production-oriented Android application called **SocialPost**.
+
+Do not create a static demonstration or UI-only prototype. Build the actual application with a properly structured Android codebase and a working Supabase backend.
+
+## 1. PRODUCT IDENTITY
+
+**App name:** SocialPost  
+**Tagline:** Get Seen. Get Discovered.  
+**Company/Studio:** Alysium Corp Studios  
+**Platform:** Android  
+**Initial market:** South Africa  
+**Future market:** International  
+**Product category:** Social networking and creator discovery.
+
+SocialPost is a social discovery platform where ordinary users, creators, influencers, and businesses can promote their social media accounts, publish content, discover other people, and grow their online presence.
+
+The main purpose is to help people get discovered beyond their existing social media audiences.
+
+The application must support both promotional posts and normal social posts.
+
+## 2. TECHNOLOGY STACK
+
+### Android
+- Kotlin.
+- Jetpack Compose.
+- Material 3.
+- AndroidX.
+- Navigation Compose.
+- MVVM architecture.
+- Clean Architecture principles.
+- Kotlin Coroutines and Flow.
+- ViewModel.
+- Hilt dependency injection.
+- Coil for image loading.
+- DataStore for preferences.
+- Room where local caching is necessary.
+- Firebase Cloud Messaging for push notifications, if configured.
+
+### Backend
+- Supabase.
+- Supabase Authentication.
+- Supabase PostgreSQL database.
+- Supabase Row Level Security (RLS).
+- Supabase Storage.
+- Supabase Edge Functions.
+- Supabase Realtime only where genuinely needed.
+
+Use the current official Supabase Kotlin SDK and verify its current installation instructions and package coordinates before generating Gradle dependencies.
+
+Never put a Supabase service-role key or other privileged server secret inside the Android application.
+
+Use the Supabase publishable key in the Android client and authenticated user sessions.
+
+## 3. ACCOUNT TYPES AND REGISTRATION
+
+Everyone must be allowed to register.
+
+Support:
+- Personal accounts.
+- Creator accounts.
+- Influencer accounts.
+- Business accounts.
+
+Authentication:
+- Email and password registration.
+- Login.
+- Logout.
+- Email verification.
+- Password reset.
+- Google sign-in where properly configured.
+- Persistent authenticated sessions.
+
+After registration, show an onboarding process that collects:
+- Username.
+- Display name.
+- Profile photo.
+- Bio.
+- Account type.
+- Country.
+- Province or region.
+- Interests and categories.
+- External social media links.
+- Privacy preference.
+
+Public profiles should be enabled by default, but users must be able to make their accounts private.
+
+Usernames must be unique and support a public profile URL structure such as:
+
+socialpost.app/@username
+
+## 4. SOCIAL MEDIA PROFILE LINKS
+
+Allow users to connect multiple external social media platforms.
+
+Support:
+- TikTok.
+- Instagram.
+- YouTube.
+- Facebook.
+- X.
+- Twitch.
+- LinkedIn.
+- Personal websites.
+- Other custom URLs.
+
+Each link should include:
+- Platform name.
+- URL.
+- Optional custom label.
+- Display order.
+- Active/inactive status.
+
+Validate URLs and reject unsafe schemes.
+
+Users should be able to add, edit, reorder, and remove their links.
+
+## 5. POSTING SYSTEM
+
+Implement two post types.
+
+### A. Promotional posts
+
+These help users promote their external social accounts, content, channels, services, or businesses.
+
+Allow:
+- Text.
+- Images.
+- Multiple external social links.
+- Categories.
+- Hashtags.
+- Optional promotional title.
+
+### B. Normal social posts
+
+Allow users to publish ordinary social content without requiring an external link.
+
+Support:
+- Text posts.
+- Image posts.
+- Multiple images.
+- Captions.
+- Hashtags.
+- Categories.
+- Comments.
+
+Every post should have:
+- Unique ID.
+- Author.
+- Creation timestamp.
+- Visibility.
+- Like count.
+- Dislike count.
+- Comment count.
+- View count.
+- Share count where measurable.
+- Status.
+- Post type.
+
+Users must be able to edit and delete their own posts.
+
+Implement drafts, publishing, archiving, and moderation status.
+
+## 6. HOME FEED
+
+Create three feed tabs:
+
+1. For You.
+2. Following.
+3. Trending.
+
+The For You feed should consider:
+- User interests.
+- Followed accounts.
+- Post recency.
+- Genuine engagement.
+- Content quality.
+- Creator diversity.
+- Emerging creators.
+
+Do not allow already popular creators to dominate every recommendation.
+
+Implement a New Creator Boost mechanism that gives smaller accounts a reasonable opportunity to be discovered.
+
+Dislikes must be visible but should have a limited negative influence on recommendations.
+
+Avoid allowing coordinated dislikes to manipulate the recommendation system.
+
+Implement pagination and efficient database queries. Do not load the entire feed at once.
+
+## 7. DISCOVERY AND SEARCH
+
+Create a Discover page with:
+- Trending creators.
+- New creators.
+- Rising creators.
+- Popular posts.
+- Promotional posts.
+- Categories.
+- Search.
+
+Users should be able to search:
+- Usernames.
+- Display names.
+- Creators.
+- Businesses.
+- Hashtags.
+- Posts.
+- Categories.
+
+Include category discovery such as:
+- Gaming.
+- Technology.
+- Music.
+- Education.
+- Fashion.
+- Lifestyle.
+- Comedy.
+- Sports.
+- Business.
+- Art.
+- Photography.
+- Entertainment.
+
+## 8. SOCIAL INTERACTIONS
+
+Implement:
+- Likes.
+- Dislikes.
+- Comments.
+- Replies.
+- Following.
+- Unfollowing.
+- Bookmarks.
+- Sharing.
+- Profile visits.
+- Post views.
+- External link clicks.
+- Notifications.
+
+Only one reaction per user per post should be allowed. A user must be able to change their reaction.
+
+Users must be able to block and report other accounts.
+
+Implement moderation and reporting workflows.
+
+## 9. CREATOR ANALYTICS
+
+Create an analytics dashboard for users.
+
+Show:
+- Post impressions.
+- Unique viewers where measurable.
+- Likes.
+- Dislikes.
+- Comments.
+- Profile visits.
+- Social link clicks.
+- Follower growth.
+- Top-performing posts.
+
+Clearly distinguish external social-link clicks from actual followers gained on external platforms. Do not claim to know external follower counts unless an authorized platform integration provides that information.
+
+Use charts and date filters such as:
+- 7 days.
+- 30 days.
+- 90 days.
+
+Analytics must only expose data that the requesting user is authorized to see.
+
+## 10. APPLICATION SCREENS
+
+Build the following screens:
+
+1. Splash screen.
+2. Welcome screen.
+3. Registration.
+4. Login.
+5. Password recovery.
+6. Email verification.
+7. Onboarding.
+8. Home feed.
+9. Discover.
+10. Search.
+11. Create post.
+12. Post details.
+13. Comments.
+14. User profile.
+15. Edit profile.
+16. Social links manager.
+17. Followers.
+18. Following.
+19. Notifications.
+20. Bookmarks.
+21. Creator analytics.
+22. Settings.
+23. Privacy settings.
+24. Blocked accounts.
+25. Report content.
+26. Help and support.
+27. About SocialPost.
+
+Use a bottom navigation bar with:
+- Home.
+- Discover.
+- Create.
+- Notifications.
+- Profile.
+
+The Create button should be visually prominent.
+
+## 11. UI/UX DESIGN
+
+Design SocialPost as a polished, modern social networking application.
+
+Design requirements:
+- Professional Material 3 interface.
+- Modern cards.
+- Rounded corners.
+- Clean typography.
+- Proper spacing.
+- Smooth navigation.
+- Subtle animations.
+- Dark mode and light mode.
+- Responsive layouts.
+- Accessible controls.
+- Loading skeletons.
+- Empty states.
+- Error states.
+- Retry actions.
+- Pull-to-refresh.
+
+Avoid generic template designs.
+
+Create a recognizable SocialPost visual identity.
+
+The interface should feel like a serious commercial social platform rather than a student project.
+
+## 12. SUPABASE DATABASE — REQUIRED SQL MIGRATION
+
+This is a critical requirement.
+
+Generate a complete, executable Supabase PostgreSQL SQL migration for the entire application.
+
+Do not merely describe the database structure. Produce the actual SQL that can be copied into the Supabase SQL Editor and executed.
+
+Include all necessary:
+- Extensions.
+- Custom types or constraints.
+- Tables.
+- Primary keys.
+- Foreign keys.
+- Unique constraints.
+- Check constraints.
+- Indexes.
+- Updated-at triggers.
+- Helper functions.
+- Row Level Security activation.
+- RLS policies.
+- Database grants.
+- Storage bucket configuration.
+- Storage access policies.
+
+The initial schema must include at least:
+
+1. profiles
+2. categories
+3. profile_categories
+4. social_links
+5. posts
+6. post_social_links
+7. post_media
+8. post_categories
+9. post_reactions
+10. comments
+11. follows
+12. bookmarks
+13. notifications
+14. blocks
+15. reports
+16. post_views
+17. link_clicks
+
+Use UUID primary keys where appropriate.
+
+Connect profiles to Supabase Auth using auth.users.
+
+Use appropriate ON DELETE behavior and prevent invalid relationships.
+
+Enforce unique usernames and unique user/post reactions.
+
+Support multiple social links per post.
+
+Support comment replies using parent comment IDs.
+
+Prevent users from following themselves.
+
+Prevent users from reacting to the same post multiple times.
+
+### DATABASE SECURITY
+
+Enable RLS on every exposed application table.
+
+Implement policies that enforce:
+- Users can update only their own profiles.
+- Users cannot change their own verification status.
+- Users can create and modify only their own posts.
+- Users cannot modify administrative moderation fields.
+- Users can react only as themselves.
+- Users can edit or delete only their own comments.
+- Users cannot create duplicate follows.
+- Private profiles and posts respect their visibility rules.
+- Notifications are readable and manageable only by their recipients.
+- Users can manage only their own bookmarks.
+- Users cannot read private reports submitted by other users.
+- Users cannot write arbitrary analytics events on behalf of another account.
+
+Use column-level privileges where necessary.
+
+Do not rely on RLS alone: include the required PostgreSQL GRANT and REVOKE statements.
+
+New Supabase public tables may not automatically be exposed to the Data API. Explicitly grant only the necessary permissions to anon and authenticated roles.
+
+Do not grant public access to sensitive data.
+
+### IMPORTANT POSTING SECURITY
+
+Use a secure publishing workflow.
+
+A newly inserted post should begin as a draft or pending state.
+
+Publishing must be validated by a trusted backend operation.
+
+Users must not be able to directly update:
+- is_verified.
+- Moderation status.
+- Administrative fields.
+- Trusted analytics counters.
+- Other users' data.
+
+### STORAGE
+
+Create a Supabase Storage bucket named:
+
+socialpost-media
+
+Use organized object paths such as:
+
+USER_UUID/avatars/
+USER_UUID/covers/
+USER_UUID/posts/POST_UUID/
+
+Validate ownership before allowing uploads, updates, or deletions.
+
+Use private storage by default.
+
+Do not expose private images through unrestricted public URLs.
+
+If a post's media is visible to another user, provide access through a backend-validated signed URL or an equivalent secure delivery strategy.
+
+### SQL EXECUTION REQUIREMENTS
+
+Provide the SQL migration as a complete file named:
+
+001_socialpost_initial_schema.sql
+
+Also provide any additional migration files in the correct execution order.
+
+Do not split SQL into unexplained fragments.
+
+Make every SQL file executable in the Supabase SQL Editor.
+
+Avoid destructive commands such as DROP TABLE or DROP SCHEMA unless absolutely necessary and explicitly explained.
+
+After generating the SQL, provide exact instructions:
+
+1. Open the Supabase project.
+2. Open SQL Editor.
+3. Create a new query.
+4. Paste the complete migration.
+5. Run it.
+6. Check for errors.
+7. Verify that the expected tables exist.
+8. Verify RLS is enabled.
+9. Configure Storage.
+10. Configure authentication providers.
+
+Provide verification SQL queries that we can run after the migration.
+
+Do not claim that SQL has been executed unless it has actually been executed against a connected Supabase project.
+
+## 13. SUPABASE EDGE FUNCTIONS
+
+Create a backend plan and implementation for functions such as:
+
+- get-feed
+- get-discover
+- search-creators
+- publish-post
+- record-post-view
+- record-link-click
+- create-notification
+- moderate-content
+- generate-media-url
+- delete-account
+- get-creator-analytics
+
+Use Edge Functions for trusted operations.
+
+Validate authentication and authorization in every protected function.
+
+Validate all incoming input.
+
+Protect against abuse and automated spam.
+
+Never expose the Supabase service-role key to the Android app.
+
+## 14. FEED RANKING
+
+Create a configurable recommendation system.
+
+Use an initial ranking model based on:
+
+- Relevance: 30%.
+- Recent activity: 20%.
+- Genuine engagement: 20%.
+- Content quality: 15%.
+- Creator diversity: 15%.
+
+These weights must be configurable and not permanently hardcoded.
+
+Dislikes should have a limited negative effect.
+
+Add safeguards against:
+- Fake engagement.
+- Spam.
+- Repeated self-views.
+- Coordinated dislikes.
+- Automated account manipulation.
+- One creator dominating recommendations.
+
+Include a fair discovery mechanism for new creators.
+
+## 15. PRIVACY, SAFETY AND LEGAL REQUIREMENTS
+
+Build privacy controls and safety features into the application.
+
+Include:
+- Account deletion.
+- Data export planning.
+- Profile visibility settings.
+- Post visibility settings.
+- Blocking.
+- Reporting.
+- Moderation.
+- Consent and privacy notices.
+- Terms of service.
+- Community guidelines.
+
+Consider South Africa's POPIA requirements and applicable Google Play policies.
+
+Do not collect unnecessary personal information.
+
+Include age-appropriate safeguards and an appropriate process for handling reports involving minors.
+
+## 16. PERFORMANCE AND RELIABILITY
+
+The application must:
+- Use efficient pagination.
+- Avoid loading large media files unnecessarily.
+- Use image thumbnails.
+- Cache suitable content.
+- Handle slow networks.
+- Handle offline or interrupted requests gracefully.
+- Avoid unnecessary database requests.
+- Use database indexes.
+- Handle expired authentication sessions.
+- Display meaningful error messages.
+
+## 17. DEVELOPMENT STRUCTURE
+
+Use a maintainable package structure similar to:
+
+app.socialpost.android
+
+core/
+  common/
+  designsystem/
+  navigation/
+  network/
+
+data/
+  local/
+  remote/
+  repository/
+
+domain/
+  model/
+  repository/
+  usecase/
+
+feature/
+  auth/
+  onboarding/
+  home/
+  discover/
+  search/
+  createpost/
+  postdetails/
+  profile/
+  analytics/
+  notifications/
+  settings/
+
+di/
+
+Create reusable UI components and avoid putting the entire application inside one Activity or one large Kotlin file.
+
+Use clear naming and meaningful comments.
+
+## 18. REQUIRED DEVELOPMENT DELIVERABLES
+
+Deliver the project in a clear development sequence.
+
+**PHASE 1 — PROJECT FOUNDATION**
+- Android project.
+- Gradle configuration.
+- Kotlin dependencies.
+- Material 3 theme.
+- Navigation.
+- Package structure.
+- Environment configuration.
+
+**PHASE 2 — SUPABASE BACKEND**
+- Complete SQL migration files.
+- Database security.
+- RLS policies.
+- Storage setup.
+- Authentication setup.
+- Edge Function source files.
+- SQL verification queries.
+- Exact SQL execution instructions.
+
+**PHASE 3 — AUTHENTICATION AND ONBOARDING**
+- Registration.
+- Login.
+- Session management.
+- User profiles.
+- Onboarding.
+
+**PHASE 4 — SOCIAL FEATURES**
+- Social links.
+- Create posts.
+- Upload media.
+- Home feed.
+- Likes and dislikes.
+- Comments.
+- Following.
+- Bookmarks.
+
+**PHASE 5 — DISCOVERY AND ANALYTICS**
+- Search.
+- Discover.
+- Trending.
+- Creator recommendations.
+- Analytics dashboard.
+
+**PHASE 6 — NOTIFICATIONS AND SAFETY**
+- Notifications.
+- Blocking.
+- Reporting.
+- Privacy settings.
+- Account deletion.
+
+**PHASE 7 — TESTING AND RELEASE**
+- Authentication tests.
+- Database authorization tests.
+- RLS tests.
+- Upload tests.
+- Feed tests.
+- UI tests.
+- Performance checks.
+- Release build configuration.
+
+## 19. HOW YOU MUST WORK
+
+Follow these rules throughout development:
+
+1. Do not stop after generating a design or prototype.
+2. Build real application functionality.
+3. Generate complete files, not incomplete snippets.
+4. Never use fake authentication or hardcoded demo users.
+5. Never use fake posts as a substitute for Supabase integration.
+6. Do not leave buttons without working actions.
+7. Do not skip database security.
+8. Do not put privileged secrets inside the Android application.
+9. Do not silently omit requested features.
+10. Clearly identify any external service that requires API credentials.
+11. Keep a development checklist showing completed and remaining tasks.
+12. Test the application after each major phase.
+13. If a requirement cannot be implemented, explain why and provide a practical alternative.
+14. Keep all SQL migrations versioned and provide the correct execution order.
+15. Ensure that the Android client and Supabase schema use matching table names, column names, and data types.
+
+## 20. FIRST RESPONSE REQUIRED
+
+Before writing the application, provide:
+
+1. A short architecture overview.
+2. The complete project directory structure.
+3. The complete SQL migration plan.
+4. A list of required Supabase configuration values.
+5. Any external credentials or integrations needed.
+6. The development phases and their dependencies.
+
+Then immediately begin Phase 1 and Phase 2.
+
+**Most importantly: prioritize producing the complete SQL migration and Supabase setup instructions early. We want to create the backend first, execute the SQL ourselves in Supabase, verify that it works, and then continue Android development against that real backend.**
+
+The final result must be a maintainable, functional SocialPost application, not just a visual prototype.
